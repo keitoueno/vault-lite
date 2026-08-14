@@ -33,8 +33,8 @@ done
 
 | コマンド | 役割 |
 |---|---|
-| `/vault-init` | vaultをスキャンして `_CLAUDE.md`（運用マニュアル）・`index.md`（目録）・`log.md`（活動ログ）を生成/更新。**実在するフォルダだけ**をFolder Mapに載せる |
-| `/vault-save` | 会話から保存価値のあるもの（決定・タスク・人物・プロジェクト・アイデア）を抽出し、適切なノートへ振り分け保存。伝播（board・daily・log）込み |
+| `/vault-init` | vaultをスキャンして `_CLAUDE.md`（運用マニュアル）・`index.md`（目録）・`log.md`（活動ログ）を生成/更新。**実在するフォルダだけ**をFolder Mapに載せる。起動時の自動 `/vault-recap`（SessionStart hook）を有効にするかもここで確認 |
+| `/vault-save` | 会話から保存価値のあるもの（決定・タスク・人物・プロジェクト・アイデア）を抽出し、適切なノートへ振り分け保存。伝播（board・daily・log）込み。決定直後や作業完結時にはClaude側から1行で提案される（自動実行はしない） |
 | `/vault-recap` | `log.md`とデイリーノートから「このvaultでどこまでやったか」を要約。プロジェクト切り替え直後の文脈復帰用 |
 
 ## obsidian-second-brain との違い
