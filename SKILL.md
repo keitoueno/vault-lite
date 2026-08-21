@@ -69,25 +69,40 @@ ai-first: true
 カラム: `📥 Backlog` · `📋 This Week` · `🔨 In Progress` · `⏳ Waiting On` · `✅ Done`
 優先度: 🔴 / 🟡 / 🟢 ・ 項目: `- [ ] 🔴 **タイトル** · @{YYYY-MM-DD}` ・ 完了: `- [x] ~~…~~ ✅ 日付`
 
-### 伝播（孤立ノートを作らない）
+### 伝播（孤立ノートを作らない・ただし正本は1箇所）
 
-| 起きたこと | 追記する場所 |
-|---|---|
-| 決定 | プロジェクトノートの `## Key Decisions` + デイリー |
-| タスク完了 | Board（✅へ移動） + デイリー |
-| 開発作業 | `Dev Logs/` + プロジェクトノート + デイリー |
-| 人物との接点 | その人の `People/` ノート + デイリー |
+**正本1箇所の原則（[ADR-0006](adr/0006-single-source-and-ledger-diet.md)）:**
+出来事の詳細は**正本ノート1箇所にだけ**書く。他の場所へは `[[リンク]]`＋1行以内の要約のみ。
+同じ文章を2箇所に書いたら設計ミスのサイン。
 
-### 活動ログ
+| 起きたこと | 正本 | ポインタを置く場所 |
+|---|---|---|
+| 決定 | プロジェクトノートの `## Key Decisions` | デイリー |
+| タスク完了 | Board（✅へ移動） | デイリー |
+| 開発作業 | `Dev Logs/` | プロジェクトノート + デイリー |
+| 人物との接点 | その人の `People/` ノート | デイリー |
 
-vault構造に触れる操作（init・save・大きな整理）は `log.md` の**先頭に追記**する。
-形式: `## [YYYY-MM-DD] action | 説明`。上書き禁止。
+### 活動ログ（git併用ならコミットメッセージが正）
+
+- **gitで管理されているvault:** 活動ログは**コミットメッセージ**（セッション末にcommit。
+  粒度はデイリーのFor future Claude要約と同等）。`log.md` は作らない・書かない。
+  既存のlog.mdは `_archived_` プレフィックスで凍結してよい。
+- **git無しのvaultのみ:** `log.md` に追記する。形式: `## [YYYY-MM-DD] action | 説明`。上書き禁止。
+
+### 台帳の規律（[ADR-0006](adr/0006-single-source-and-ledger-diet.md)）
+
+- **index.md はカタログ専用** — フォルダ別のノート目録＋1行説明だけ。**Daily節を持たない**
+  （`Daily/` はファイル名とFor future Claudeが自己記述）。
+- **Active Context は1プロジェクト=1行** — 状態＋次の一手＋正本ノートへのリンク。
+  状態の全文複製を書かない。`_CLAUDE.md` 全体で**2〜3KB**が目安（超過は/vault-recapが指摘）。
+- **auto-memory（Claude Codeのメモリ機能）との分担** — メモリ=vault横断の**再開ポインタ**
+  （どのノートから再開するか）。Active Context=vault内の正。同内容を両方に全文複製しない。
 
 ## コマンド（3つだけ — [ADR-0003](adr/0003-three-commands-only.md)）
 
 | コマンド | いつ使う |
 |---|---|
-| `/vault-init` | vault新設時・構成が変わったとき。`_CLAUDE.md` / `index.md` / `log.md` を生成・更新 |
+| `/vault-init` | vault新設時・構成が変わったとき。`_CLAUDE.md` / `index.md`（git無しvaultのみ `log.md` も）を生成・更新 |
 | `/vault-save` | 会話に保存価値のあるもの（決定・タスク・人・プロジェクト・アイデア）が出たとき |
 | `/vault-recap` | vaultに戻ってきたとき。「前回どこまでやったか」を復元 |
 
